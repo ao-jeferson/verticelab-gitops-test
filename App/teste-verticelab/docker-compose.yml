@@ -4,7 +4,7 @@ networks:
 
 services:
   teste-verticelab:
-    image: traefik/whoami:v1.10
+    image: traefik/whoami:v1.11
     container_name: teste-verticelab
     restart: unless-stopped
     networks:
