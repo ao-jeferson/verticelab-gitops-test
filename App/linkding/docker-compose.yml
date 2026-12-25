@@ -1,0 +1,31 @@
+networks:
+  proxy:
+    external: true
+  internal:
+    driver: bridge
+
+services:
+  linkding:
+    image: sissbruecker/linkding:latest
+    container_name: linkding
+    restart: unless-stopped
+    networks:
+      - proxy
+      - internal
+    volumes:
+      - /srv/stacks/linkding/data:/data
+    ports:
+      - "9090:9090"
+
+  linkding-db:
+    image: postgres:16-alpine
+    container_name: linkding-db
+    restart: unless-stopped
+    networks:
+      - internal
+    environment:
+      POSTGRES_DB: linkding
+      POSTGRES_USER: linkding
+      POSTGRES_PASSWORD: ${LINKDING_DB_PASSWORD:?defina LINKDING_DB_PASSWORD no Komodo}
+    volumes:
+      - /srv/stacks/linkding/db:/var/lib/postgresql/data
