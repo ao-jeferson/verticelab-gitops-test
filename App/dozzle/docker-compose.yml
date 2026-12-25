@@ -1,0 +1,15 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  dozzle:
+    image: amir20/dozzle:nao-existe-999
+    container_name: dozzle
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/dozzle/data:/data
+    ports:
+      - "8082:8080"
