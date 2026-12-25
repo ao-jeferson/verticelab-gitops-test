@@ -1,0 +1,15 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  gotify:
+    image: gotify/server:latest
+    container_name: gotify
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/gotify/data:/data
+    ports:
+      - "8080:80"
