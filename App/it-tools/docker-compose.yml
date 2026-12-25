@@ -1,0 +1,15 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  it-tools:
+    image: corentinth/it-tools:latest
+    container_name: it-tools
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/it-tools/data:/data
+    ports:
+      - "8081:80"
