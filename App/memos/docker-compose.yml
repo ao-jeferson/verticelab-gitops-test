@@ -1,0 +1,15 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  memos:
+    image: neosmemo/memos:stable
+    container_name: memos
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/memos/data:/data
+    ports:
+      - "5230:5230"
