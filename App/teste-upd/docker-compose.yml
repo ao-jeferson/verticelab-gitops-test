@@ -4,7 +4,7 @@ networks:
 
 services:
   teste-upd:
-    image: localhost:5000/teste-upd:1.2.0@sha256:4bcc0e2452dbe711ec481edd0539a2196c348a845e3f01917f8d30f6c236ccfa
+    image: localhost:5000/teste-upd:1.1.0@sha256:65dbfaf0e6a84b16ec5f10ee7b3778bd2e2b89760da36353f05b231782542a84
     container_name: teste-upd
     restart: unless-stopped
     networks:
