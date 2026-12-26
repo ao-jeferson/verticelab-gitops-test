@@ -1,0 +1,22 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  watchyourlan:
+    image: aceberg/watchyourlan:latest
+    container_name: watchyourlan
+    restart: unless-stopped
+    networks:
+      - proxy
+    environment:
+      TZ: "America/Sao_Paulo"
+      PUID: "1000"
+      PGID: "1000"
+    volumes:
+      - /srv/stacks/watchyourlan/WatchYourLAN:/data/WatchYourLAN
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.watchyourlan.rule=Host(`watchyourlan.cerbero.top`)"
+      - "traefik.http.routers.watchyourlan.entrypoints=web"
+      - "traefik.http.services.watchyourlan.loadbalancer.server.port=8840"
