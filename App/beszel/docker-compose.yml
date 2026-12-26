@@ -1,0 +1,15 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  beszel:
+    image: henrygd/beszel:latest
+    container_name: beszel
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/beszel/beszel_data:/beszel_data
+    ports:
+      - "8090:8090"
