@@ -1,0 +1,19 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  drawdb:
+    image: ghcr.io/drawdb-io/drawdb:latest
+    container_name: drawdb
+    restart: unless-stopped
+    networks:
+      - proxy
+    environment:
+      TZ: "America/Sao_Paulo"
+      PUID: "1000"
+      PGID: "1000"
+    volumes:
+      - /srv/stacks/drawdb/data:/data
+    ports:
+      - "8081:80"
