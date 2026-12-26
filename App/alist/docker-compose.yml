@@ -1,0 +1,15 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  alist:
+    image: alist:latest
+    container_name: alist
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/alist/data:/data
+    ports:
+      - "8083:8080"
