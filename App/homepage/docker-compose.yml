@@ -1,0 +1,15 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/homepage/config:/app/config
+    ports:
+      - "3003:3000"
