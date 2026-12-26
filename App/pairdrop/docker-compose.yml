@@ -1,0 +1,20 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  pairdrop:
+    image: lscr.io/linuxserver/pairdrop:latest
+    container_name: pairdrop
+    restart: unless-stopped
+    networks:
+      - proxy
+    environment:
+      TZ: "America/Sao_Paulo"
+      PUID: "1000"
+      PGID: "1000"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.pairdrop.rule=Host(`pairdrop.cerbero.top`)"
+      - "traefik.http.routers.pairdrop.entrypoints=web"
+      - "traefik.http.services.pairdrop.loadbalancer.server.port=3000"
