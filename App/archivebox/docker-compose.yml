@@ -1,0 +1,15 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  archivebox:
+    image: archivebox/archivebox:latest
+    container_name: archivebox
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/archivebox/data:/data
+    ports:
+      - "5797:5797"
