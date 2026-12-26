@@ -1,0 +1,15 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  trilium-notes:
+    image: triliumnext/trilium:latest
+    container_name: trilium-notes
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/trilium-notes/trilium-data:/home/node/trilium-data
+    ports:
+      - "8091:8080"
