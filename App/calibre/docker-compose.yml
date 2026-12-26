@@ -1,0 +1,21 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  calibre:
+    image: lscr.io/linuxserver/calibre:latest
+    container_name: calibre
+    restart: unless-stopped
+    networks:
+      - proxy
+    environment:
+      TZ: "America/Sao_Paulo"
+      PUID: "1000"
+      PGID: "1000"
+      CUSTOM_USER: "admin"
+      PASSWORD: "${PASSWORD:?defina PASSWORD no Komodo}"
+    volumes:
+      - /srv/stacks/calibre/config:/config
+    ports:
+      - "8082:8181"
