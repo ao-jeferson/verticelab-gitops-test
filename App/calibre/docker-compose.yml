@@ -1,0 +1,19 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  calibre:
+    image: lscr.io/linuxserver/calibre:latest
+    container_name: calibre
+    restart: unless-stopped
+    networks:
+      - proxy
+    environment:
+      CUSTOM_USER: "admin"
+      PASSWORD: "${PASSWORD:?defina PASSWORD no Komodo}"
+    volumes:
+      - /srv/stacks/calibre/config:/config
+    ports:
+      - "8080:8080"
+      - "8181:8181"
