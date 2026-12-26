@@ -1,0 +1,22 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  metube:
+    image: ghcr.io/alexta69/metube:latest
+    container_name: metube
+    restart: unless-stopped
+    networks:
+      - proxy
+    environment:
+      TZ: "America/Sao_Paulo"
+      PUID: "1000"
+      PGID: "1000"
+    volumes:
+      - /srv/stacks/metube/downloads:/downloads
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.metube.rule=Host(`metube.cerbero.top`)"
+      - "traefik.http.routers.metube.entrypoints=web"
+      - "traefik.http.services.metube.loadbalancer.server.port=8081"
