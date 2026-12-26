@@ -1,0 +1,19 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  alist:
+    image: xhofe/alist:latest
+    container_name: alist
+    restart: unless-stopped
+    networks:
+      - proxy
+    environment:
+      TZ: "America/Sao_Paulo"
+      PUID: "1000"
+      PGID: "1000"
+    volumes:
+      - /srv/stacks/alist/data:/opt/alist/data
+    ports:
+      - "5244:5244"
