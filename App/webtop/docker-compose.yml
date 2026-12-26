@@ -1,0 +1,15 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  webtop:
+    image: lscr.io/linuxserver/webtop:latest
+    container_name: webtop
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/webtop/config:/config
+    ports:
+      - "3001:3000"
