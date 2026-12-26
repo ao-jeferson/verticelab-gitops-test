@@ -1,0 +1,16 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  vikunja:
+    image: vikunja/vikunja:latest
+    container_name: vikunja
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/vikunja/files:/app/vikunja/files
+      - /srv/stacks/vikunja/db:/db
+    ports:
+      - "3456:3456"
