@@ -4,7 +4,7 @@ networks:
 
 services:
   teste-lat:
-    image: localhost:5000/teste-lat:latest
+    image: localhost:5000/teste-lat:latest@sha256:c692b96fe591a5f34177f694e141f1daea64f6992e2ae399dd8d07b840ae1c0b
     container_name: teste-lat
     restart: unless-stopped
     networks:
