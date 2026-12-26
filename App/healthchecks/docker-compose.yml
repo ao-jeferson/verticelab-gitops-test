@@ -1,0 +1,24 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  healthchecks:
+    image: lscr.io/linuxserver/healthchecks:latest
+    container_name: healthchecks
+    restart: unless-stopped
+    networks:
+      - proxy
+    environment:
+      TZ: "America/Sao_Paulo"
+      PUID: "1000"
+      PGID: "1000"
+      SITE_ROOT: "https://healthchecks.cerbero.top"
+      SITE_NAME: "Healthchecks"
+    volumes:
+      - /srv/stacks/healthchecks/config:/config
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.healthchecks.rule=Host(`healthchecks.cerbero.top`)"
+      - "traefik.http.routers.healthchecks.entrypoints=web"
+      - "traefik.http.services.healthchecks.loadbalancer.server.port=8000"
