@@ -1,0 +1,15 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  aria2:
+    image: aria2:latest
+    container_name: aria2
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/aria2/data:/data
+    ports:
+      - "8085:8080"
