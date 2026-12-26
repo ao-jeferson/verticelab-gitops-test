@@ -14,7 +14,7 @@ services:
       - internal
     environment:
       TESTE_KMD_DB_PASSWORD: "${TESTE_KMD_DB_PASSWORD:?defina TESTE_KMD_DB_PASSWORD no Komodo}"
-      MARCA: "2"
+      MARCA: "1"
     ports:
       - "8080:8080"
 
