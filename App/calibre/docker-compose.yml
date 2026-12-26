@@ -16,4 +16,4 @@ services:
     volumes:
       - /srv/stacks/calibre/config:/config
     ports:
-      - "3001:3000"
+      - "3001:8080"
