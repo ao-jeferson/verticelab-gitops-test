@@ -4,12 +4,12 @@ networks:
 
 services:
   memos:
-    image: corentinth/it-tools:latest
+    image: neosmemo/memos:stable
     container_name: memos
     restart: unless-stopped
     networks:
       - proxy
     volumes:
-      - /srv/stacks/memos/memos:/var/opt/memos
+      - /srv/stacks/memos/data:/data
     ports:
-      - "8094:80"
+      - "5230:5230"
