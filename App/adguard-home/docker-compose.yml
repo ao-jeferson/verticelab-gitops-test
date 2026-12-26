@@ -1,0 +1,16 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  adguard-home:
+    image: adguard/adguardhome:latest
+    container_name: adguard-home
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/adguard-home/conf:/opt/adguardhome/conf
+      - /srv/stacks/adguard-home/work:/opt/adguardhome/work
+    ports:
+      - "3000:3000"
