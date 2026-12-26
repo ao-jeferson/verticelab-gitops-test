@@ -1,0 +1,18 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  audiobookshelf:
+    image: ghcr.io/advplyr/audiobookshelf:latest
+    container_name: audiobookshelf
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/audiobookshelf/config:/config
+      - /srv/stacks/audiobookshelf/metadata:/metadata
+      - /srv/stacks/audiobookshelf/audiobooks:/audiobooks
+      - /srv/stacks/audiobookshelf/podcasts:/podcasts
+    ports:
+      - "8086:80"
