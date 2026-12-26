@@ -14,7 +14,7 @@ services:
       - internal
     environment:
       TESTE_KMD_DB_PASSWORD: "${TESTE_KMD_DB_PASSWORD:?defina TESTE_KMD_DB_PASSWORD no Komodo}"
-      MARCA: "3"
+      MARCA: "4"
     volumes:
       - "/etc/apt:/lido:ro"
     ports:
