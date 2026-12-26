@@ -1,8 +1,6 @@
 networks:
   proxy:
     external: true
-  internal:
-    driver: bridge
 
 services:
   netdata:
@@ -11,23 +9,9 @@ services:
     restart: unless-stopped
     networks:
       - proxy
-      - internal
     volumes:
       - /srv/stacks/netdata/etc-netdata:/etc/netdata
       - /srv/stacks/netdata/var-lib-netdata:/var/lib/netdata
       - /srv/stacks/netdata/var-cache-netdata:/var/cache/netdata
     ports:
       - "19999:19999"
-
-  netdata-db:
-    image: postgres:16-alpine
-    container_name: netdata-db
-    restart: unless-stopped
-    networks:
-      - internal
-    environment:
-      POSTGRES_DB: netdata
-      POSTGRES_USER: netdata
-      POSTGRES_PASSWORD: ${NETDATA_DB_PASSWORD:?defina NETDATA_DB_PASSWORD no Komodo}
-    volumes:
-      - /srv/stacks/netdata/db:/var/lib/postgresql/data
