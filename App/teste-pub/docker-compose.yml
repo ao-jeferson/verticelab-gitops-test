@@ -1,0 +1,13 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  teste-pub:
+    image: traefik/whoami:v1.10.0
+    container_name: teste-pub
+    restart: unless-stopped
+    networks:
+      - proxy
+    ports:
+      - "8083:80"
