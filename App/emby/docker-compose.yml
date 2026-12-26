@@ -1,0 +1,16 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  emby:
+    image: lscr.io/linuxserver/emby:latest
+    container_name: emby
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/emby/config:/config
+      - /srv/stacks/emby/data:/data
+    ports:
+      - "8096:8096"
