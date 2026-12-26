@@ -1,0 +1,15 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  changedetection:
+    image: ghcr.io/dgtlmoon/changedetection.io:latest
+    container_name: changedetection
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/changedetection/datastore:/datastore
+    ports:
+      - "5000:5000"
