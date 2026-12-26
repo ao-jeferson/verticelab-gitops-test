@@ -11,5 +11,6 @@ services:
       - proxy
     volumes:
       - /srv/stacks/gotify/data:/data
+      - /srv/stacks/gotify/app-data:/app/data
     ports:
       - "8080:80"
