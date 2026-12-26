@@ -1,8 +1,6 @@
 networks:
   proxy:
     external: true
-  internal:
-    driver: bridge
 
 services:
   ollama:
@@ -11,7 +9,6 @@ services:
     restart: unless-stopped
     networks:
       - proxy
-      - internal
     environment:
       TZ: "America/Sao_Paulo"
       PUID: "1000"
@@ -23,16 +20,3 @@ services:
       - "traefik.http.routers.ollama.rule=Host(`ollama.cerbero.top`)"
       - "traefik.http.routers.ollama.entrypoints=web"
       - "traefik.http.services.ollama.loadbalancer.server.port=11434"
-
-  ollama-db:
-    image: postgres:16-alpine
-    container_name: ollama-db
-    restart: unless-stopped
-    networks:
-      - internal
-    environment:
-      POSTGRES_DB: ollama
-      POSTGRES_USER: ollama
-      POSTGRES_PASSWORD: ${OLLAMA_DB_PASSWORD:?defina OLLAMA_DB_PASSWORD no Komodo}
-    volumes:
-      - /srv/stacks/ollama/db:/var/lib/postgresql/data
