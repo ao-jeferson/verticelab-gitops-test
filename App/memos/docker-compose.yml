@@ -1,0 +1,13 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  memos:
+    image: corentinth/it-tools:latest
+    container_name: memos
+    restart: unless-stopped
+    networks:
+      - proxy
+    ports:
+      - "8094:80"
