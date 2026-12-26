@@ -4,7 +4,7 @@ networks:
 
 services:
   teste-pub:
-    image: traefik/whoami:v1.10.0@sha256:31c5ef6feeacb10047b76fab98cf4a34c9a82a3772da42fca31ddb71debb9080
+    image: traefik/whoami:v1.12.0@sha256:c4717a8d1f0134a7444e24f881160e033991f23027c6c5a9a3f8fd22e70d1d44
     container_name: teste-pub
     restart: unless-stopped
     networks:
