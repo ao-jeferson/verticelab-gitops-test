@@ -4,7 +4,7 @@ networks:
 
 services:
   memos:
-    image: neosmemo/memos:stable
+    image: neosmemo/memos:26.11.3
     container_name: memos
     restart: unless-stopped
     networks:
