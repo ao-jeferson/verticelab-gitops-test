@@ -1,0 +1,16 @@
+networks:
+  proxy:
+    external: true
+
+services:
+  navidrome:
+    image: deluan/navidrome:latest
+    container_name: navidrome
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/stacks/navidrome/data:/data
+      - /srv/stacks/navidrome/music:/music
+    ports:
+      - "4533:4533"
